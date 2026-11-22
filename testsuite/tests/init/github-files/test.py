@@ -5,6 +5,7 @@ Test --github switch functionality in alr init command
 import shutil
 
 from drivers.alr import run_alr, alr_settings_set
+from drivers.asserts import assert_substring
 from os.path import exists
 
 # Helper functions
@@ -52,5 +53,16 @@ shutil.rmtree("test_crate")
 # Test explicit disabling via --github=false when enabled in settings
 run_alr("init", "--bin", "--github=false", "test_crate")
 check_no_github_files("test_crate")
+shutil.rmtree("test_crate")
+
+# Test that a warning about Actions costs in private repos is shown only when
+# GitHub files are generated
+warning = "In private repositories this consumes your Actions minutes"
+p = run_alr("init", "--bin", "--github", "test_crate", quiet=False)
+assert_substring(warning, p.out)
+shutil.rmtree("test_crate")
+
+p = run_alr("init", "--bin", "--github=false", "test_crate", quiet=False)
+assert warning not in p.out, f"Unexpected warning in output:\n{p.out}"
 
 print('SUCCESS')

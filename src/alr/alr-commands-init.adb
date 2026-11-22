@@ -113,6 +113,14 @@ package body Alr.Commands.Init is
            (Directory,
             Templates.Builtins.Github,
             Templates.Builtins.Init_Crate_Translation (Info));
+
+         Alire.Put_Warning
+           ("The generated test workflow runs on GitHub Actions for pushes "
+            & "to main and for pull requests. In private repositories this "
+            & "consumes your Actions minutes and may incur costs, especially "
+            & "on macOS and Windows runners. Review "
+            & TTY.URL (".github/workflows/selftest.yml")
+            & " if the repository will be private.");
       end Generate_Github_Files;
 
    begin
